@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-
+//Base enemy class
+//Comes with all the bells and whistles such as variables and AI movement functionality
+//So that any enemy can take advantage of any behaviour
 public class Enemy : MonoBehaviour
 {
     [Header("Properties")]

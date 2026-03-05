@@ -15,16 +15,11 @@ public class Door : MonoBehaviour
 
     public GameObject LockSymbol;
     public Room CurrentRoom;
-    Room NeighbourRoom;
-
-    public float traceDistance = 2.0f;
-    float drawDebugTime = 40;
 
     public bool HasRoom = false;
 
     public GameObject ClosedDoor;
     public GameObject OpenedDoor;
-
 
 
     public SpriteRenderer sprite;
@@ -50,14 +45,12 @@ public class Door : MonoBehaviour
     }
 
 
-    //This whole thing is kinda nasty BUT it allows for more easy room size adjustments in the future and prevents fuckiness with trace method
+    //This whole thing is kinda nasty BUT it allows for more easy room size adjustments in the future and prevents fuckiness with previously attempted methods
     //The combined Purpose of the three below functions are to see if there is a room that this door connects to.
     //If there is, store it.
     //By setting the occuppied and next tile here, we can then allocate the corresponding doors
     public void CheckForRoom(GridData grid, RoomType type)
     {
-
-
         if (type == RoomType.Normal)
         {
             OccuppiedTile = grid.GetNormalTile();
@@ -138,7 +131,8 @@ public class Door : MonoBehaviour
             return;
         }
 
-        if (!MapController.instance.DoesTileExist(NextTile))
+
+        if (MapController.instance.RoomMap.ContainsKey(NextTile))
         {
 
             Room room = MapController.instance.RoomMap[NextTile];
@@ -167,7 +161,6 @@ public class Door : MonoBehaviour
     {
         ClosedDoor.SetActive(true);
         OpenedDoor.SetActive(false);
-        //DoorCollider.enabled = true;
     }
 
     public void OpenDoor()
@@ -180,8 +173,6 @@ public class Door : MonoBehaviour
 
         if (Connected)
         {
-
-            //DoorCollider.enabled = false;
             OpenedDoor.SetActive(true);
             ClosedDoor.SetActive(false);
         }
@@ -253,24 +244,5 @@ public class Door : MonoBehaviour
 
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.layer == 6)
-        {
-            Debug.Log("Collided!");
-        }
-        
-    }
-
-
-#if UNITY_EDITOR
-    private void OnDrawGizmos()
-    {
-        
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(SpawnPosition.position, 0.2f);
-        
-    }
-#endif
 
 }

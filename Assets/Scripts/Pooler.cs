@@ -2,8 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//This is very redundant but's fast easy to understand and leaves no room for misunderstanding
 
+
+//Primary Pool Manager
+//Keep frequently spawned game objects such as money, crystals, and damage numbers in a pool to minimize instantiation and destruction
+//Though some of this may be redundant, splitting these into multiple distinct functions and lists makes for more easily readable/usable code
 
 public class Pooler : MonoBehaviour
 {
@@ -27,7 +30,6 @@ public class Pooler : MonoBehaviour
                 PooledMoney[i].gameObject.SetActive(true);
                 PooledMoney[i].transform.position = transform.position;
                 PooledMoney[i].RandomForce();
-                Debug.Log("Returning Pre-Exisitng bullet!");
                 return PooledMoney[i];
             }
         }
@@ -37,7 +39,6 @@ public class Pooler : MonoBehaviour
 
     Money SpawnMoneyToPool(Transform transform)
     {
-        Debug.Log("Spawning new bullet!");
         Money instance = Instantiate(MoneyRef, transform.position, transform.rotation);
         PooledMoney.Add(instance);
         return instance;
@@ -54,7 +55,7 @@ public class Pooler : MonoBehaviour
                 PooledCrystals[i].gameObject.SetActive(true);
                 PooledCrystals[i].transform.position = transform.position;
                 PooledCrystals[i].RandomForce();
-                Debug.Log("Returning Pre-Exisitng bullet!");
+                //Debug.Log("Returning Pre-Exisitng crystal!");
                 return PooledCrystals[i];
             }
         }
@@ -64,7 +65,7 @@ public class Pooler : MonoBehaviour
 
     Crystal SpawnCrystalsToPool(Transform transform)
     {
-        Debug.Log("Spawning new bullet!");
+        //Debug.Log("Spawning new crystal!");
         Crystal instance = Instantiate(CrystalRef, transform.position, transform.rotation);
         PooledCrystals.Add(instance);
         return instance;

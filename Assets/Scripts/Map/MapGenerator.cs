@@ -2,16 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//Things that could be better:
-//GridData has a RoomInfo value
-//Replacement function instead of bullshit inside 
-
-
-//TODO LIST
-//Replace slapped on tiles in rooms with tilemaps
-//incentive speed, get an item or special currency if you clear a floor quickly
-
-
 
 
 public enum Direction
@@ -49,10 +39,7 @@ public class MapGenerator : MonoBehaviour
         TileGrid.CreateGrid(); //Designate room types
         SpawnRooms(TileGrid.MapRoomsData); //Spawn the rooms
 
-
         StartCoroutine(DelayRooms());
-
-        //MapController.instance.RemoveUnconnectedDoors();
     }
     private void SetSeed(int state = 0)
     {
@@ -72,7 +59,7 @@ public class MapGenerator : MonoBehaviour
     }
 
 
-    //Despite what this function is called, it basically just sends out crwalers to designate room coordinates
+    //Despite what this function is called, it basically just sends out crawlers to designate room coordinates
     public static List<Vector2Int> GenerateMap(MapData mapData)
     {
         List<MapCrawler> mapCrawlers = new List<MapCrawler>();
@@ -98,8 +85,6 @@ public class MapGenerator : MonoBehaviour
                     }
                    
                 }
-
-
             }
         }
         Debug.Log("Finished Crawling!!!");
@@ -171,9 +156,7 @@ public class MapGenerator : MonoBehaviour
                 MapController.instance.LoadRoom(mapGenerationData.ChooseBigRoom(), Room);
                 break;
         }
-
-
-        
+     
     }
 
     public bool DoesTileExist(Vector2Int tile)

@@ -23,9 +23,10 @@ public class MapController : MonoBehaviour
 
     public List<Room> LoadedRooms = new List<Room>();
 
+    //A Dictionary that allows one to easily access a doors corresponding room
     public Dictionary<Door, Room> DoorRoomMap = new Dictionary<Door, Room>();
 
-    public Dictionary<Vector2Int, Door> DoorMap = new Dictionary<Vector2Int, Door>();
+    //Allows
     public Dictionary<Vector2Int, Room> RoomMap = new Dictionary<Vector2Int, Room>();
 
     bool isLoadingRoom = false;
@@ -136,7 +137,6 @@ public class MapController : MonoBehaviour
     public void RegisterRoom(Room room)
     {
 
-
         Vector2Int vec = new Vector2Int((int)CurrentRoomData.Position.x, (int)CurrentRoomData.Position.y);
         if (!(room.Property == RoomProperty.Start))
         {
@@ -234,21 +234,6 @@ public class MapController : MonoBehaviour
         }
     }
 
-    public bool DoesTileExist(Vector2Int tile)
-    {
-
-        return MapGen.TileGrid.CheckIfRoomIsNotOccuppied(tile);
-    }
-
-
-
-
-
-    public bool DoesRoomExist(Vector2 roomPos)
-    {
-        return LoadedRooms.Find( item => item.roomPos.x == roomPos.x && item.roomPos.y == roomPos.y ) != null;
-    }
-
     public bool IsSquareOccuppied(Vector2Int pos)
     {
         return MapGen.IsGridSquareOccuppied(pos);
@@ -260,30 +245,8 @@ public class MapController : MonoBehaviour
         CurrentRoom = room;
     }
 
-    public bool CheckForTile(Vector2Int pos)
-    {
-        return MapGen.DoesTileExist(pos);
-    }
 
-    public bool CheckForTileAbove(Vector2Int tile)
-    {
-        return MapGen.TileGrid.CheckAbove(tile);
-    }
 
-    public bool CheckForTileBelow(Vector2Int tile)
-    {
-        return MapGen.TileGrid.CheckBelow(tile);
-    }
-
-    public bool CheckForTileLeft(Vector2Int tile)
-    {
-        return MapGen.TileGrid.CheckAbove(tile);
-    }
-
-    public bool CheckForTileRight(Vector2Int tile)
-    {
-        return MapGen.TileGrid.CheckBelow(tile);
-    }
 
 
 }
